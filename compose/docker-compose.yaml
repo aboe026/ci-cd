@@ -1,6 +1,6 @@
 services:
   caddy:
-    image: caddy:2.11.2
+    image: caddy:2.11.4
     depends_on:
       - jenkins
       - nexus
@@ -29,7 +29,7 @@ services:
     restart: unless-stopped
 
   nexus:
-    image: sonatype/nexus3:3.91.1
+    image: sonatype/nexus3:3.94.1
     volumes:
       - ${CICD_VOLUME_DIR}/nexus-data:/nexus-data
 
