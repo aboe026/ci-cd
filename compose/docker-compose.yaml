@@ -10,7 +10,6 @@ services:
       - CADDY_DOMAIN=${CADDY_DOMAIN}
       - CADDY_TLS_MODE=${CADDY_TLS_MODE}
     ports:
-      - '80:80'
       - '443:443'
     volumes:
       - ./caddy:/etc/caddy
@@ -29,7 +28,7 @@ services:
     restart: unless-stopped
 
   nexus:
-    image: sonatype/nexus3:3.94.1
+    image: sonatype/nexus3:3.96.0
     volumes:
       - ${CICD_VOLUME_DIR}/nexus-data:/nexus-data
 
