@@ -1,6 +1,6 @@
 services:
   caddy:
-    image: caddy:2.11.4
+    image: caddy:2.11.9
     depends_on:
       - jenkins
       - nexus
@@ -28,12 +28,12 @@ services:
     restart: unless-stopped
 
   nexus:
-    image: sonatype/nexus3:3.96.0
+    image: sonatype/nexus3:3.98.1
     volumes:
       - ${CICD_VOLUME_DIR}/nexus-data:/nexus-data
 
   registry:
-    image: registry:3.1.1
+    image: registry:3.1.2
     environment:
       REGISTRY_HTTP_HEADERS_Access-Control-Allow-Origin: '[http://localhost]'
       REGISTRY_HTTP_HEADERS_Access-Control-Allow-Methods: '[HEAD,GET,OPTIONS,DELETE]'
