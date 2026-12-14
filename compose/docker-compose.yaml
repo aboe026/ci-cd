@@ -28,7 +28,7 @@ services:
     restart: unless-stopped
 
   nexus:
-    image: sonatype/nexus3:3.98.3
+    image: sonatype/nexus3:3.99.2
     volumes:
       - ${CICD_VOLUME_DIR}/nexus-data:/nexus-data
 
